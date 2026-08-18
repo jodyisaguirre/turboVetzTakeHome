@@ -1,0 +1,108 @@
+@if (authService.isAuthenticated()) {
+  <header
+    class="sticky top-0 z-50 border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950"
+  >
+    <div
+      class="mx-auto flex min-h-[72px] max-w-7xl items-center gap-4 px-4 sm:gap-8 sm:px-6"
+    >
+      <a
+        routerLink="/tasks"
+        class="flex items-center gap-3 no-underline"
+      >
+        <span
+          class="grid h-11 w-11 place-items-center rounded-xl bg-blue-700 text-sm font-extrabold text-white"
+        >
+          TV
+        </span>
+
+        <div class="hidden sm:block">
+          <span
+            class="block text-lg font-bold text-slate-900 dark:text-white"
+          >
+            TurboVets
+          </span>
+
+          <span
+            class="block text-xs text-slate-500 dark:text-slate-400"
+          >
+            Operations Dashboard
+          </span>
+        </div>
+      </a>
+
+      <nav
+        class="flex self-stretch"
+        aria-label="Main navigation"
+      >
+        <a
+          routerLink="/tasks"
+          routerLinkActive="border-blue-600! text-blue-600! dark:border-blue-400! dark:text-blue-400!"
+          class="flex items-center border-b-3 border-transparent px-3 text-sm font-semibold text-slate-500 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-white sm:px-4"
+        >
+          Tasks
+        </a>
+
+        @if (authService.canViewAudit()) {
+          <a
+            routerLink="/audit"
+            routerLinkActive="border-blue-600! text-blue-600! dark:border-blue-400! dark:text-blue-400!"
+            class="flex items-center border-b-3 border-transparent px-3 text-sm font-semibold text-slate-500 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-white sm:px-4"
+          >
+            Audit Log
+          </a>
+        }
+      </nav>
+
+      <div class="ml-auto flex items-center gap-2 sm:gap-3">
+        <div class="hidden text-right md:block">
+          <span
+            class="block text-sm font-semibold text-slate-900 dark:text-white"
+          >
+            {{ authService.currentUser()?.email }}
+          </span>
+
+          <span
+            class="mt-0.5 block text-xs font-bold tracking-wider text-slate-500 dark:text-slate-400"
+          >
+            {{ authService.currentUser()?.role }}
+          </span>
+        </div>
+
+        <button
+          type="button"
+          (click)="toggleTheme()"
+          [attr.aria-label]="
+            theme() === 'light'
+              ? 'Switch to dark mode'
+              : 'Switch to light mode'
+          "
+          class="grid h-10 w-10 place-items-center rounded-lg border border-slate-300 bg-white text-lg transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+        >
+          @if (theme() === 'light') {
+            🌙
+          } @else {
+            ☀️
+          }
+        </button>
+
+        <button
+          type="button"
+          (click)="logout()"
+          class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 sm:px-4"
+        >
+          Sign out
+        </button>
+      </div>
+    </div>
+  </header>
+}
+
+<main
+  [class]="
+    authService.isAuthenticated()
+      ? 'mx-auto min-h-[calc(100vh-72px)] max-w-7xl px-4 py-6 sm:px-6 sm:py-8'
+      : 'min-h-screen'
+  "
+>
+  <router-outlet></router-outlet>
+</main>

@@ -1,0 +1,32 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../dist/out-tsc",
+    "types": [],
+    "emitDeclarationOnly": false,
+    "declaration": true,
+    "declarationMap": true,
+    "composite": true,
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "lib": [
+      "ES2022",
+      "DOM"
+    ]
+  },
+  "include": [
+    "src/**/*.ts"
+  ],
+  "exclude": [
+    "src/**/*.spec.ts",
+    "src/**/*.test.ts",
+    "jest.config.ts",
+    "jest.config.cjs",
+    "src/test-setup.ts"
+  ],
+  "references": [
+    {
+      "path": "../../libs/data/tsconfig.lib.json"
+    }
+  ]
+}

@@ -48,3 +48,11 @@ Thumbs.db
 .nx/polygraph
 .nx/self-healing
 .nx/migrate-runs
+test-output
+
+.angular
+
+# environment variables
+.env
+.env.*
+!.env.example
